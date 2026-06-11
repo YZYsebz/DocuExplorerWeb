@@ -1,0 +1,5 @@
+@model Documento
+@{ ViewData["Title"] = "Eliminar documento"; }
+<h1 class="h3 text-danger">Enviar documento a la papelera</h1>
+<div class="alert alert-warning">Esta operación es lógica. El archivo físico se conservará y podrá restaurarse desde Papelera.</div>
+<div class="card"><div class="card-body"><h2 class="h5">@Model.Titulo</h2><p>@Model.NombreOriginalArchivo</p><form asp-action="Delete" asp-route-id="@Model.IdDocumento" method="post"><button class="btn btn-danger">Confirmar eliminación</button> <a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.IdDocumento">Cancelar</a></form></div></div>

@@ -1,0 +1,130 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="page-header">
+    <div>
+        <span class="topbar-kicker">Panel de control</span>
+        <h1 class="h3 mb-1">Hola, @User.Identity?.Name</h1>
+        <p class="text-muted mb-0">Tu espacio de documentos está sincronizado con DocuExplorerDB.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-outline-secondary" asp-controller="Documentos" asp-action="Search">Buscar archivos</a>
+        <a class="btn btn-primary" asp-controller="Documentos" asp-action="Create">Subir documento</a>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <a class="quick-link" asp-controller="Documentos" asp-action="Create"><span>+</span> Nuevo documento</a>
+    <a class="quick-link" asp-controller="Carpetas" asp-action="Create"><span>+</span> Nueva carpeta</a>
+    <a class="quick-link" asp-controller="Etiquetas" asp-action="Create"><span>+</span> Nueva etiqueta</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-top">
+                    <div class="text-muted">Documentos activos</div>
+                    <span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></span>
+                </div>
+                <div class="display-6 fw-semibold">@Model.DocumentosActivos</div>
+                <small class="text-muted">Disponibles en el explorador</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-top">
+                    <div class="text-muted">Carpetas activas</div>
+                    <span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M3.5 7h7l2-2h8v14h-17z" /></svg></span>
+                </div>
+                <div class="display-6 fw-semibold">@Model.CarpetasActivas</div>
+                <small class="text-muted">Organización disponible</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-top">
+                    <div class="text-muted">En papelera</div>
+                    <span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" /></svg></span>
+                </div>
+                <div class="display-6 fw-semibold">@Model.DocumentosEliminados</div>
+                <small class="text-muted">Documentos recuperables</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-top">
+                    <div class="text-muted">Etiquetas activas</div>
+                    <span class="metric-icon"><svg viewBox="0 0 24 24"><path d="m4 12 8-8h7v7l-8 8z" /><circle cx="16" cy="7" r="1" /></svg></span>
+                </div>
+                <div class="display-6 fw-semibold">@Model.EtiquetasActivas</div>
+                <small class="text-muted">Clasificaciones disponibles</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>Documentos recientes</strong>
+                    <small class="d-block text-muted mt-1">Últimos archivos agregados al sistema</small>
+                </div>
+                <a class="btn btn-sm btn-outline-primary" asp-controller="Documentos" asp-action="Index">Ver todos</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>Documento</th><th>Tipo</th><th>Carpeta</th><th>Fecha</th></tr></thead>
+                    <tbody>
+                    @foreach (var documento in Model.DocumentosRecientes)
+                    {
+                        var tipoClass = documento.TipoDocumento.NombreTipo.ToLowerInvariant() switch
+                        {
+                            "pdf" => "type-pdf",
+                            "docx" => "type-docx",
+                            _ => "type-txt"
+                        };
+                        <tr>
+                            <td><a class="fw-semibold" asp-controller="Documentos" asp-action="Details" asp-route-id="@documento.IdDocumento">@documento.Titulo</a></td>
+                            <td><span class="badge document-type @tipoClass">@documento.TipoDocumento.NombreTipo</span></td>
+                            <td>@documento.Carpeta.NombreCarpeta</td>
+                            <td>@documento.FechaCreacion.ToLocalTime().ToString("g")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="card h-100">
+            <div class="card-header">
+                <strong>Actividad reciente</strong>
+                <small class="d-block text-muted mt-1">Trazabilidad de las últimas operaciones</small>
+            </div>
+            <div class="list-group list-group-flush">
+            @foreach (var accion in Model.AccionesRecientes)
+            {
+                <div class="list-group-item py-3">
+                    <div class="d-flex justify-content-between gap-2">
+                        <strong>@accion.AccionHistorial.NombreAccion</strong>
+                        <small class="text-muted">@accion.FechaAccion.ToLocalTime().ToString("g")</small>
+                    </div>
+                    <div class="small mt-1">@accion.DescripcionAccion</div>
+                    <div class="small text-muted mt-1">@accion.Usuario.NombreUsuario</div>
+                </div>
+            }
+            </div>
+        </div>
+    </div>
+</div>

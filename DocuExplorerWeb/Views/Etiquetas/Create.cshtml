@@ -1,0 +1,4 @@
+@model Etiqueta
+@{ ViewData["Title"] = "Crear etiqueta"; }
+<h1 class="h3">Crear etiqueta</h1><div class="card mt-3"><div class="card-body"><form asp-action="Create" method="post"><partial name="_Form" model="Model" /><button class="btn btn-primary">Crear</button> <a class="btn btn-secondary" asp-action="Index">Cancelar</a></form></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

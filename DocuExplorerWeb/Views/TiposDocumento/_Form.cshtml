@@ -1,0 +1,9 @@
+@model TipoDocumento
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="row">
+    <div class="col-md-6 mb-3"><label asp-for="NombreTipo" class="form-label">Nombre</label><input asp-for="NombreTipo" class="form-control" /><span asp-validation-for="NombreTipo" class="text-danger"></span></div>
+    <div class="col-md-6 mb-3"><label asp-for="Extension" class="form-label">Extensión</label><input asp-for="Extension" class="form-control" placeholder=".pdf" /><span asp-validation-for="Extension" class="text-danger"></span></div>
+</div>
+<div class="mb-3"><label asp-for="MimeType" class="form-label">MIME type</label><input asp-for="MimeType" class="form-control" /><span asp-validation-for="MimeType" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Icono" class="form-label"></label><input asp-for="Icono" class="form-control" /><span asp-validation-for="Icono" class="text-danger"></span></div>
+<div class="form-check mb-3"><input asp-for="Activo" class="form-check-input" /><label asp-for="Activo" class="form-check-label"></label></div>

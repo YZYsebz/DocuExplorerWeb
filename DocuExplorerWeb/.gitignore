@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.vscode/
+Storage/Documents/*
+!Storage/Documents/.gitkeep
+*.user
+*.suo

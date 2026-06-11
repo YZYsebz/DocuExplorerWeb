@@ -1,0 +1,4 @@
+@model TipoDocumento
+@{ ViewData["Title"] = "Desactivar tipo"; }
+<h1 class="h3 text-danger">Desactivar tipo</h1><div class="alert alert-warning">El registro se desactivará. Los documentos existentes conservarán su relación.</div>
+<div class="card"><div class="card-body"><h2 class="h5">@Model.NombreTipo (@Model.Extension)</h2><form asp-action="Delete" asp-route-id="@Model.IdTipoDocumento" method="post"><button class="btn btn-danger">Confirmar</button> <a class="btn btn-secondary" asp-action="Index">Cancelar</a></form></div></div>

@@ -1,0 +1,14 @@
+@model Carpeta
+@{ ViewData["Title"] = "Eliminar carpeta"; }
+<h1 class="h3 text-danger">Eliminar carpeta</h1>
+<div class="alert alert-warning mt-3">
+    La eliminación es lógica. No se permitirá continuar si la carpeta contiene documentos o subcarpetas activas.
+</div>
+<div class="card"><div class="card-body">
+    <h2 class="h5">@Model.NombreCarpeta</h2>
+    <p>@Model.Descripcion</p>
+    <form asp-action="Delete" asp-route-id="@Model.IdCarpeta" method="post">
+        <button class="btn btn-danger" type="submit">Confirmar eliminación</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancelar</a>
+    </form>
+</div></div>

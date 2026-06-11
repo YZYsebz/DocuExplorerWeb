@@ -1,0 +1,18 @@
+@model IEnumerable<Documento>
+@{ ViewData["Title"] = "Papelera"; }
+<div class="page-header">
+    <div><span class="topbar-kicker">Recuperación</span><h1 class="h3 mb-1">Papelera</h1><p class="text-muted mb-0">Documentos eliminados lógicamente y disponibles para restaurar.</p></div>
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Título</th><th>Archivo</th><th>Carpeta</th><th>Fecha de eliminación</th><th>Acciones</th></tr></thead><tbody>
+@foreach (var item in Model)
+{
+    <tr>
+        <td><span class="badge badge-status-deleted me-2">Eliminado</span><strong>@item.Titulo</strong></td>
+        <td>@item.NombreOriginalArchivo</td>
+        <td>@item.Carpeta.NombreCarpeta</td>
+        <td>@item.FechaEliminacion?.ToLocalTime().ToString("g")</td>
+        <td class="table-actions"><a class="btn btn-sm btn-outline-secondary" asp-controller="Documentos" asp-action="Details" asp-route-id="@item.IdDocumento">Ver</a> <form asp-action="Restaurar" asp-route-id="@item.IdDocumento" method="post" class="d-inline"><button class="btn btn-sm btn-success" type="submit">Restaurar</button></form></td>
+    </tr>
+}
+</tbody></table></div></div>
+<div class="alert alert-secondary mt-3 mb-0">La eliminación definitiva está deshabilitada para preservar integridad y trazabilidad.</div>

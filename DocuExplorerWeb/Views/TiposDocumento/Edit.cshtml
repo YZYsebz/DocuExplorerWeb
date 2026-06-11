@@ -1,0 +1,4 @@
+@model TipoDocumento
+@{ ViewData["Title"] = "Editar tipo"; }
+<h1 class="h3">Editar tipo de documento</h1><div class="card mt-3"><div class="card-body"><form asp-action="Edit" method="post"><input asp-for="IdTipoDocumento" type="hidden" /><partial name="_Form" model="Model" /><button class="btn btn-primary">Guardar</button> <a class="btn btn-secondary" asp-action="Index">Cancelar</a></form></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

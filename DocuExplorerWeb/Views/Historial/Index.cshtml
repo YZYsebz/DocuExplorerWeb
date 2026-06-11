@@ -1,0 +1,27 @@
+@model HistorialSearchViewModel
+@{ ViewData["Title"] = "Historial"; }
+<div class="page-header">
+    <div><span class="topbar-kicker">Auditoría</span><h1 class="h3 mb-1">Historial de operaciones</h1><p class="text-muted mb-0">Trazabilidad de acciones almacenada en la base de datos.</p></div>
+</div>
+<div class="card mb-3"><div class="card-body"><form method="get"><div class="row g-3">
+    <div class="col-md-3"><label class="form-label">Usuario</label><select asp-for="IdUsuario" asp-items="Model.Usuarios" class="form-select"><option value="">Todos</option></select></div>
+    <div class="col-md-3"><label class="form-label">Acción</label><select asp-for="IdAccionHistorial" asp-items="Model.Acciones" class="form-select"><option value="">Todas</option></select></div>
+    <div class="col-md-3"><label class="form-label">Documento</label><select asp-for="IdDocumento" asp-items="Model.Documentos" class="form-select"><option value="">Todos</option></select></div>
+    <div class="col-md-3"><label class="form-label">Desde</label><input asp-for="FechaInicial" type="date" class="form-control" /></div>
+    <div class="col-md-3"><label class="form-label">Hasta</label><input asp-for="FechaFinal" type="date" class="form-control" /></div>
+    <div class="col-md-9 d-flex align-items-end gap-2"><button class="btn btn-primary">Filtrar</button><a class="btn btn-outline-secondary" asp-action="Index">Limpiar</a></div>
+</div></form></div></div>
+<div class="card"><div class="table-responsive"><table class="table table-sm table-hover align-middle mb-0"><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Documento</th><th>Carpeta</th><th>Etiqueta</th><th>Descripción</th></tr></thead><tbody>
+@foreach (var item in Model.Resultados)
+{
+    <tr>
+        <td>@item.FechaAccion.ToLocalTime().ToString("g")</td>
+        <td>@item.Usuario.NombreUsuario</td>
+        <td><span class="badge badge-status-active">@item.AccionHistorial.NombreAccion</span></td>
+        <td>@item.Documento?.Titulo</td>
+        <td>@item.Carpeta?.NombreCarpeta</td>
+        <td>@item.Etiqueta?.NombreEtiqueta</td>
+        <td>@item.DescripcionAccion</td>
+    </tr>
+}
+</tbody></table></div></div>

@@ -1,0 +1,30 @@
+@model DocumentoSearchViewModel
+@{ ViewData["Title"] = "Búsqueda avanzada"; }
+<div class="page-header">
+    <div><span class="topbar-kicker">Consulta relacional</span><h1 class="h3 mb-1">Búsqueda avanzada</h1><p class="text-muted mb-0">Combina filtros para localizar documentos con precisión.</p></div>
+    <div class="page-actions"><a class="btn btn-outline-secondary" asp-action="Index">Volver al explorador</a></div>
+</div>
+<div class="card mb-3"><div class="card-body">
+<form method="get">
+    <div class="row g-3">
+        <div class="col-md-4"><label asp-for="Texto" class="form-label"></label><input asp-for="Texto" class="form-control" /></div>
+        <div class="col-md-4"><label asp-for="IdTipoDocumento" class="form-label"></label><select asp-for="IdTipoDocumento" asp-items="Model.Tipos" class="form-select"><option value="">Todos</option></select></div>
+        <div class="col-md-4"><label asp-for="IdCarpeta" class="form-label"></label><select asp-for="IdCarpeta" asp-items="Model.Carpetas" class="form-select"><option value="">Todas</option></select></div>
+        <div class="col-md-4"><label asp-for="IdEtiqueta" class="form-label"></label><select asp-for="IdEtiqueta" asp-items="Model.Etiquetas" class="form-select"><option value="">Todas</option></select></div>
+        <div class="col-md-4"><label asp-for="IdEstadoDocumento" class="form-label"></label><select asp-for="IdEstadoDocumento" asp-items="Model.Estados" class="form-select"><option value="">Todos</option></select></div>
+        <div class="col-md-4"><label asp-for="IdUsuarioCreador" class="form-label"></label><select asp-for="IdUsuarioCreador" asp-items="Model.Usuarios" class="form-select"><option value="">Todos</option></select></div>
+        <div class="col-md-3"><label asp-for="FechaInicial" class="form-label"></label><input asp-for="FechaInicial" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="FechaFinal" class="form-label"></label><input asp-for="FechaFinal" class="form-control" /></div>
+        <div class="col-md-6 d-flex align-items-end gap-2"><button class="btn btn-primary" type="submit">Buscar</button><a class="btn btn-outline-secondary" asp-action="Search">Limpiar filtros</a></div>
+    </div>
+</form>
+</div></div>
+<div class="card"><div class="card-header fw-semibold">Resultados: @Model.Resultados.Count()</div><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead><tr><th>Título</th><th>Tipo</th><th>Carpeta</th><th>Estado</th><th>Usuario</th><th>Fecha</th><th></th></tr></thead><tbody>
+@foreach (var item in Model.Resultados)
+{
+    var tipoClass = item.TipoDocumento.NombreTipo.ToLowerInvariant() switch { "pdf" => "type-pdf", "docx" => "type-docx", _ => "type-txt" };
+    var estadoClass = item.EstadoDocumento.NombreEstado == "Activo" ? "badge-status-active" : item.EstadoDocumento.NombreEstado == "Eliminado" ? "badge-status-deleted" : "badge-status-archived";
+    <tr><td class="fw-semibold">@item.Titulo</td><td><span class="badge document-type @tipoClass">@item.TipoDocumento.NombreTipo</span></td><td>@item.Carpeta.NombreCarpeta</td><td><span class="badge @estadoClass">@item.EstadoDocumento.NombreEstado</span></td><td>@item.UsuarioCreador.NombreUsuario</td><td>@item.FechaCreacion.ToLocalTime().ToString("d")</td><td><a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.IdDocumento">Ver</a></td></tr>
+}
+</tbody></table></div></div>

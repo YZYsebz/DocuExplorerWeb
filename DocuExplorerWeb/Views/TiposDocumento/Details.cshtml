@@ -1,0 +1,4 @@
+@model TipoDocumento
+@{ ViewData["Title"] = "Detalle de tipo"; }
+<div class="d-flex justify-content-between mb-3"><h1 class="h3">@Model.NombreTipo</h1><div><a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.IdTipoDocumento">Editar</a> <a class="btn btn-secondary" asp-action="Index">Volver</a></div></div>
+<div class="card"><div class="card-body"><dl class="row mb-0"><dt class="col-sm-3">Extensión</dt><dd class="col-sm-9">@Model.Extension</dd><dt class="col-sm-3">MIME type</dt><dd class="col-sm-9">@Model.MimeType</dd><dt class="col-sm-3">Icono</dt><dd class="col-sm-9">@Model.Icono</dd><dt class="col-sm-3">Activo</dt><dd class="col-sm-9">@(Model.Activo ? "Sí" : "No")</dd></dl></div></div>

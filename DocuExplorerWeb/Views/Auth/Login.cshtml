@@ -1,0 +1,65 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="login-page">
+    <div class="login-layout">
+        <section class="login-showcase">
+            <div class="login-brand">
+                <span class="brand-mark">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11l2 2h4.5A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" /><path d="M8 10h8M8 14h5" /></svg>
+                </span>
+                DocuExplorer
+            </div>
+            <span class="topbar-kicker">Tu espacio digital</span>
+            <h1>Organiza. Encuentra. Protege.</h1>
+            <p>Administra documentos, carpetas y etiquetas desde una interfaz clara con trazabilidad completa.</p>
+            <div class="login-feature-grid">
+                <div class="login-feature"><span>TXT</span><small>Texto extraído</small></div>
+                <div class="login-feature"><span>PDF</span><small>Archivos protegidos</small></div>
+                <div class="login-feature"><span>DOCX</span><small>Metadatos seguros</small></div>
+                <div class="login-feature"><span>SHA</span><small>Integridad verificada</small></div>
+            </div>
+        </section>
+        <section class="card login-card">
+            <div class="card-body p-4 p-md-5">
+                <div class="login-brand d-md-none">
+                    <span class="brand-mark">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11l2 2h4.5A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z" /><path d="M8 10h8M8 14h5" /></svg>
+                    </span>
+                    DocuExplorer
+                </div>
+                <span class="topbar-kicker">Acceso seguro</span>
+                <h2 class="h3 fw-bold mb-2">Bienvenido</h2>
+                <p class="text-muted mb-4">Ingresa tus credenciales para continuar.</p>
+                <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label asp-for="Correo" class="form-label"></label>
+                        <input asp-for="Correo" class="form-control" autocomplete="username" placeholder="nombre@correo.com" />
+                        <span asp-validation-for="Correo" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="••••••••" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="form-check mb-4">
+                        <input asp-for="Recordarme" class="form-check-input" />
+                        <label asp-for="Recordarme" class="form-check-label"></label>
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">Entrar a DocuExplorer</button>
+                </form>
+                <div class="login-credentials">
+                    <strong>Acceso inicial</strong><br />
+                    admin@docuexplorer.local / Admin123*
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

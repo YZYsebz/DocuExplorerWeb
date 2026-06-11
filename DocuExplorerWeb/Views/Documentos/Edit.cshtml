@@ -1,0 +1,20 @@
+@model DocumentoEditViewModel
+@{ ViewData["Title"] = "Editar documento"; }
+<h1 class="h3">Editar documento</h1>
+<div class="alert alert-info">El archivo físico no se reemplaza en esta versión; se actualizan sus metadatos de clasificación.</div>
+<div class="card"><div class="card-body">
+<form asp-action="Edit" method="post">
+    <input asp-for="IdDocumento" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row">
+        <div class="col-md-7 mb-3"><label asp-for="Titulo" class="form-label"></label><input asp-for="Titulo" class="form-control" /><span asp-validation-for="Titulo" class="text-danger"></span></div>
+        <div class="col-md-5 mb-3"><label asp-for="IdCarpeta" class="form-label"></label><select asp-for="IdCarpeta" asp-items="Model.Carpetas" class="form-select"></select><span asp-validation-for="IdCarpeta" class="text-danger"></span></div>
+    </div>
+    <div class="mb-3"><label asp-for="Descripcion" class="form-label"></label><textarea asp-for="Descripcion" class="form-control" rows="3"></textarea><span asp-validation-for="Descripcion" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="IdEstadoDocumento" class="form-label"></label><select asp-for="IdEstadoDocumento" asp-items="Model.Estados" class="form-select"></select><span asp-validation-for="IdEstadoDocumento" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="EtiquetasSeleccionadas" class="form-label">Etiquetas</label><select asp-for="EtiquetasSeleccionadas" asp-items="Model.Etiquetas" class="form-select" multiple size="5"></select></div>
+    <button class="btn btn-primary" type="submit">Guardar cambios</button>
+    <a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.IdDocumento">Cancelar</a>
+</form>
+</div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
